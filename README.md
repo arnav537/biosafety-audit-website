@@ -1,16 +1,158 @@
-# React + Vite
+# 🧪 Biosafety Audit Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern **Biosafety Audit Website** developed to streamline the inspection, monitoring, and management of laboratory biosafety practices. The application provides an intuitive dashboard for managing laboratories, equipment, inspections, incidents, and audit reports, helping organizations maintain compliance with biosafety standards and improve laboratory safety.
 
-Currently, two official plugins are available:
+Built with **React**, **Vite**, and modern front-end technologies, the project features a responsive interface, interactive dashboards, and data visualization components to provide meaningful insights into laboratory performance. It serves as an excellent academic and practical project for learning web development, dashboard design, and biosafety management systems.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 📖 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 📊 Interactive Dashboard with Safety Metrics
+- 🧪 Laboratory Management
+- 🔬 Equipment Tracking and Monitoring
+- ✅ Inspection Management
+- ⚠️ Incident Reporting
+- 📄 Audit Report Generation
+- 📈 Charts and Data Visualization
+- 🔍 Search and Filter Records
+- 🌙 Light & Dark Mode
+- 🤖 Integrated Chatbot Support
+- 🔐 User Login Authentication
+- 📱 Fully Responsive Design
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Technologies Used
+
+- React.js
+- Vite
+- JavaScript (ES6)
+- HTML5
+- CSS3
+- Tailwind CSS
+- React Router
+- Recharts
+- Framer Motion
+- Lucide React Icons
+- UUID
+
+---
+
+## 📂 Project Structure
+
+```text
+Biosafety-Audit-Website/
+│
+├── src/
+│   ├── components/
+│   ├── assets/
+│   ├── lib/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── public/
+├── dist/
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/your-username/Biosafety-Audit-Website.git
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start the Development Server
+
+```bash
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+---
+
+## 🎯 Learning Objectives
+
+This project demonstrates:
+
+- Modern React Development
+- Component-Based Architecture
+- Client-Side Routing
+- Interactive Dashboard Design
+- Data Visualization using Charts
+- State Management
+- Responsive UI Design
+- User Authentication Interface
+- Laboratory Safety Management Concepts
+
+---
+
+## ✨ Highlights
+
+- Modern and responsive user interface
+- Interactive analytics dashboard
+- Dark and light theme support
+- Smooth animations with Framer Motion
+- Reusable React components
+- Easy-to-maintain project structure
+- Real-world laboratory management workflow
+
+---
+
+## 📌 Future Enhancements
+
+- Role-Based Access Control
+- Cloud Database Integration
+- Real-Time Notifications
+- PDF Audit Report Export
+- Email Alerts for Incidents
+- AI-Based Risk Assessment
+- Advanced Analytics Dashboard
+- Multi-Laboratory Support
+- Barcode/QR Code Equipment Tracking
+- Mobile Application Integration
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to fork this repository, improve existing features, fix bugs, or add new functionality by submitting a pull request.
+
+---
+
+## 📄 License
+
+This project is developed for educational and demonstration purposes. You are free to use, modify, and extend it for learning and research.
+
+---
+
+## 👨‍💻 Author
+
+**Arnav**
+
+B.Tech Computer Science Student | Full-Stack Web Development | Artificial Intelligence | Software Development
+
+---
+
+## ⭐ Support
+
+If you found this project useful, please consider giving it a **⭐ Star** on GitHub. Your support motivates future improvements and the development of more open-source projects.
+
+Happy Coding! 🚀
