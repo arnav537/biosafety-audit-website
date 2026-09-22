@@ -9,6 +9,15 @@ export default function LoginPage({ onLogin, darkMode, toggleTheme }) {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+  const validUsername = import.meta.env.VITE_ADMIN_USER || 'admin';
+  const validPassword = import.meta.env.VITE_ADMIN_PASS || 'biosafety';
+
+  const fillDemo = () => {
+    setUsername(validUsername);
+    setPassword(validPassword);
+    setError('');
+  };
+
   const handleSubmit = (e) => {
       e.preventDefault();
       setIsLoading(true);
@@ -16,7 +25,7 @@ export default function LoginPage({ onLogin, darkMode, toggleTheme }) {
 
       // Simulate network delay for a better UX feel
       setTimeout(() => {
-          if (username === 'admin' && password === 'biosafety') {
+          if (username === validUsername && password === validPassword) {
               onLogin();
           } else {
               setError('Invalid credentials. Please try again.');
@@ -110,6 +119,18 @@ export default function LoginPage({ onLogin, darkMode, toggleTheme }) {
                 </>
             )}
           </button>
+          <div className="mt-4 p-3 rounded-lg bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">Demo:</span> {validUsername} / {validPassword}
+            </div>
+            <button
+              type="button"
+              onClick={fillDemo}
+              className="text-emerald-600 dark:text-emerald-400 font-medium hover:underline hover:text-emerald-500 transition-colors"
+            >
+              Auto-fill
+            </button>
+          </div>
         </form>
         
         <div className="mt-6 text-center text-xs text-slate-400 dark:text-slate-500">

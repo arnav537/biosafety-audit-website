@@ -17,19 +17,18 @@ Built with **React**, **Vite**, and modern front-end technologies, the project f
 - 📈 Charts and Data Visualization
 - 🔍 Search and Filter Records
 - 🌙 Light & Dark Mode
-- 🤖 Integrated Chatbot Support
-- 🔐 User Login Authentication
+- 🤖 Integrated AI Chatbot Support (OpenRouter API)
+- 🔐 User Login Authentication with Demo Credentials
 - 📱 Fully Responsive Design
 
 ---
 
 ## 🛠️ Technologies Used
 
-- React.js
+- React.js 18
 - Vite
-- JavaScript (ES6)
-- HTML5
-- CSS3
+- JavaScript (ES6+)
+- HTML5 & CSS3
 - Tailwind CSS
 - React Router
 - Recharts
@@ -44,43 +43,72 @@ Built with **React**, **Vite**, and modern front-end technologies, the project f
 ```text
 Biosafety-Audit-Website/
 │
+├── public/                 # Static assets
 ├── src/
-│   ├── components/
-│   ├── assets/
-│   ├── lib/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── public/
-├── dist/
-├── package.json
-├── vite.config.js
-└── README.md
+│   ├── assests/            # Project SVGs & images
+│   ├── components/         # Reusable React UI & feature components
+│   │   ├── Chatbot.jsx     # AI Assistant Chatbot
+│   │   └── LoginPage.jsx   # Authentication screen
+│   ├── lib/                # Utility helpers
+│   ├── App.jsx             # Main dashboard & audit routing
+│   ├── App.css             # Component-level styles
+│   ├── index.css           # Tailwind & base styling
+│   └── main.jsx            # Application entry point
+├── .env.example            # Environment variables template
+├── .gitignore              # Ignored files, build outputs & secrets
+├── package.json            # Dependencies and npm scripts
+├── vite.config.js          # Vite build configuration
+└── README.md               # Project documentation
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/Biosafety-Audit-Website.git
+git clone https://github.com/arnav537/Biosafety-Audit-Website.git
+cd Biosafety-Audit-Website
 ```
 
-### Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Start the Development Server
+### 3. Environment Configuration
+
+Create a local `.env` file from the provided template:
+
+```bash
+cp .env.example .env
+```
+
+Optionally configure the following environment variables in `.env`:
+
+```env
+# OpenRouter API Key for AI Chatbot Assistant (Optional)
+# Get a free key at https://openrouter.ai/keys
+VITE_OPENROUTER_API_KEY=your_openrouter_api_key_here
+
+# Custom Login Credentials (Defaults to admin / biosafety)
+VITE_ADMIN_USER=admin
+VITE_ADMIN_PASS=biosafety
+```
+
+> **Note:** `.env` is listed in `.gitignore` to prevent any sensitive API keys or personal credentials from being committed to version control.
+
+### 4. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-### Build for Production
+The application will typically be accessible at `http://localhost:5173`.
+
+### 5. Build for Production
 
 ```bash
 npm run build
@@ -88,46 +116,50 @@ npm run build
 
 ---
 
+## 🔐 Demo Credentials
+
+For quick evaluation and testing:
+
+| Username | Password | Role |
+| :--- | :--- | :--- |
+| `admin` | `biosafety` | System Administrator / Auditor |
+
+*(You can also use the one-click "Auto-fill" button directly on the login page).*
+
+---
+
 ## 🎯 Learning Objectives
 
 This project demonstrates:
 
-- Modern React Development
-- Component-Based Architecture
-- Client-Side Routing
-- Interactive Dashboard Design
-- Data Visualization using Charts
-- State Management
-- Responsive UI Design
-- User Authentication Interface
-- Laboratory Safety Management Concepts
+- Modern React Development & Component Architecture
+- Client-Side Routing and Dynamic State Management
+- Interactive Dashboard Design with Recharts
+- AI Assistant Integration via OpenRouter API
+- Secure Environment Handling via Vite `.env`
+- Responsive UI Design with Tailwind CSS & Framer Motion
+- Laboratory Biosafety & Compliance Management Workflows
 
 ---
 
 ## ✨ Highlights
 
-- Modern and responsive user interface
-- Interactive analytics dashboard
-- Dark and light theme support
+- Modern and responsive user interface with glassmorphic styling
+- Interactive analytics dashboard with compliance gauges and metrics
+- Dark and light theme toggle support
 - Smooth animations with Framer Motion
-- Reusable React components
-- Easy-to-maintain project structure
-- Real-world laboratory management workflow
+- Clean separation of concerns and production-ready build configuration
 
 ---
 
 ## 📌 Future Enhancements
 
-- Role-Based Access Control
-- Cloud Database Integration
-- Real-Time Notifications
-- PDF Audit Report Export
-- Email Alerts for Incidents
-- AI-Based Risk Assessment
-- Advanced Analytics Dashboard
-- Multi-Laboratory Support
+- Role-Based Access Control (Auditor, Lab Manager, Admin)
+- Backend Cloud Database Integration (PostgreSQL / Firebase)
+- Real-Time Push Notifications & Incident Alerts
+- Automated PDF Audit Report Export
 - Barcode/QR Code Equipment Tracking
-- Mobile Application Integration
+- Mobile Application Version
 
 ---
 
@@ -145,14 +177,15 @@ This project is developed for educational and demonstration purposes. You are fr
 
 ## 👨‍💻 Author
 
-**Arnav**
+**Arnav Bansal**
 
 B.Tech Computer Science Student | Full-Stack Web Development | Artificial Intelligence | Software Development
+- GitHub: [@arnav537](https://github.com/arnav537)
 
 ---
 
 ## ⭐ Support
 
-If you found this project useful, please consider giving it a **⭐ Star** on GitHub. Your support motivates future improvements and the development of more open-source projects.
+If you found this project useful, please consider giving it a **⭐ Star** on GitHub. Your support motivates future improvements and open-source contributions.
 
 Happy Coding! 🚀
