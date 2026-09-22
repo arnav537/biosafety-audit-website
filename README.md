@@ -68,7 +68,7 @@ Biosafety-Audit-Website/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/arnav537/Biosafety-Audit-Website.git
+git clone https://github.com/arnav-bansal-20/Biosafety-Audit-Website.git
 cd Biosafety-Audit-Website
 ```
 
@@ -180,7 +180,7 @@ This project is developed for educational and demonstration purposes. You are fr
 **Arnav Bansal**
 
 B.Tech Computer Science Student | Full-Stack Web Development | Artificial Intelligence | Software Development
-- GitHub: [@arnav537](https://github.com/arnav537)
+- GitHub: [@arnav-bansal-20](https://github.com/arnav-bansal-20)
 
 ---
 
