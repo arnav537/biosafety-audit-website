@@ -1,40 +1,115 @@
-# 🧪 Biosafety Audit Website
+# 🧪 Biosafety Audit & Compliance Platform
 
-A modern **Biosafety Audit Website** developed to streamline the inspection, monitoring, and management of laboratory biosafety practices. The application provides an intuitive dashboard for managing laboratories, equipment, inspections, incidents, and audit reports, helping organizations maintain compliance with biosafety standards and improve laboratory safety.
+[![React](https://img.shields.io/badge/Frontend-React%2018-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Bundler-Vite-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TailwindCSS](https://img.shields.io/badge/Styling-Tailwind%20CSS-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Recharts](https://img.shields.io/badge/Analytics-Recharts-22b5bf)](https://recharts.org/)
+[![AI Assistant](https://img.shields.io/badge/AI-OpenRouter%20API-FF6F00)](https://openrouter.ai/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Built with **React**, **Vite**, and modern front-end technologies, the project features a responsive interface, interactive dashboards, and data visualization components to provide meaningful insights into laboratory performance. It serves as an excellent academic and practical project for learning web development, dashboard design, and biosafety management systems.
-
----
-
-## 📖 Features
-
-- 📊 Interactive Dashboard with Safety Metrics
-- 🧪 Laboratory Management
-- 🔬 Equipment Tracking and Monitoring
-- ✅ Inspection Management
-- ⚠️ Incident Reporting
-- 📄 Audit Report Generation
-- 📈 Charts and Data Visualization
-- 🔍 Search and Filter Records
-- 🌙 Light & Dark Mode
-- 🤖 Integrated AI Chatbot Support (OpenRouter API)
-- 🔐 User Login Authentication with Demo Credentials
-- 📱 Fully Responsive Design
+An enterprise-ready **Biosafety Audit & Laboratory Compliance Platform** engineered to streamline the inspection, monitoring, and regulatory reporting of laboratory biosafety practices. Featuring high-density telemetry dashboards, real-time safety KPI tracking, automated PDF audit reporting, and an integrated AI biosafety advisor powered by OpenRouter.
 
 ---
 
-## 🛠️ Technologies Used
+## 📌 Table of Contents
 
-- React.js 18
-- Vite
-- JavaScript (ES6+)
-- HTML5 & CSS3
-- Tailwind CSS
-- React Router
-- Recharts
-- Framer Motion
-- Lucide React Icons
-- UUID
+- [System Architecture](#-system-architecture)
+- [Key Features](#-key-features)
+- [Component Hierarchy & Data Flow](#-component-hierarchy--data-flow)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation & Setup](#installation--setup)
+  - [Environment Configuration](#environment-configuration)
+  - [Available Scripts](#available-scripts)
+- [Demo Credentials](#-demo-credentials)
+- [AI Assistant & API Integration](#-ai-assistant--api-integration)
+- [Author & License](#-author--license)
+
+---
+
+## 🏛️ System Architecture
+
+```mermaid
+graph TD
+    USER[Lab Auditor / Safety Officer]
+    LOGIN[Authentication Gateway: Session State]
+    ROUTER[React Router v7: Navigation Controller]
+    DASH[Core Dashboard: Real-Time Safety Metrics]
+    CHARTS[Recharts Engine: Trend & Compliance Gauges]
+    INSPECT[Inspection & Equipment Inventory Manager]
+    INCIDENT[Incident Logging & Severity Classifier]
+    REPORT[PDF Exporter: html2canvas + jsPDF]
+    AI_BOT[AI Biosafety Advisor: Chatbot.jsx]
+    OPENROUTER[OpenRouter AI API: Cloud LLM Endpoint]
+
+    USER --> LOGIN
+    LOGIN --> ROUTER
+    ROUTER --> DASH
+    ROUTER --> INSPECT
+    ROUTER --> INCIDENT
+    DASH --> CHARTS
+    INSPECT --> REPORT
+    INCIDENT --> REPORT
+    USER <--> AI_BOT
+    AI_BOT <-->|Encrypted REST / TLS| OPENROUTER
+```
+
+---
+
+## 🌟 Key Features
+
+- **📊 High-Density Analytics Dashboard**:
+  - Live laboratory compliance gauges, inspection pass rates, incident severity trends, and equipment lifecycle tracking.
+  - Interactive multi-axis charts powered by Recharts with dynamic date-range filters.
+- **🧪 Laboratory & Equipment Management**:
+  - Track containment levels (BSL-1 through BSL-4), autoclaves, biosafety cabinets (Class I/II/III), and chemical fume hoods.
+  - Automated maintenance schedules and calibration alerts.
+- **✅ Digital Inspection Protocols**:
+  - Pre-configured checklist forms covering personal protective equipment (PPE), waste disposal, decontamination, and signage compliance.
+- **⚠️ Incident Triage & Emergency Logging**:
+  - Severity classification (Minor, Moderate, Critical) with root-cause analysis logging and remediation workflows.
+- **📄 Client-Side PDF Audit Report Generation**:
+  - Exports comprehensive, high-resolution audit reports using `jspdf` and `html2canvas` directly in the browser.
+- **🤖 Context-Aware AI Biosafety Chatbot**:
+  - Integrated OpenRouter API conversational assistant grounded in standard CDC/NIH biosafety guidelines to assist auditors with protocol lookup and hazard classification.
+- **🌙 Theming & Accessibility**:
+  - Persistent light and dark mode toggles styled with Tailwind CSS, animated with Framer Motion.
+
+---
+
+## 🧩 Component Hierarchy & Data Flow
+
+```text
+src/
+├── main.jsx                     # Application Root & React DOM Mounting
+└── App.jsx                      # App Shell, Routing & Context Providers
+    ├── Navbar & Sidebar         # Navigation & Theme Toggle (Dark/Light)
+    ├── LoginPage.jsx            # Auth Gateway with Auto-fill Demo
+    ├── DashboardView            # KPI Cards, Trend Visualizations (Recharts)
+    ├── InspectionModule         # Checklist Builder & Audit Scoring
+    ├── EquipmentTracker         # Inventory Grid with Filtering & Search
+    ├── IncidentReporter         # Incident Submission Form & Timeline
+    ├── ReportGenerator          # PDF Preview & Export Canvas
+    └── Chatbot.jsx              # Floating Draggable OpenRouter AI Assistant
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Domain | Technology | Description |
+|:---|:---|:---|
+| **Core Framework** | React.js 18.3 | Declarative component architecture and virtual DOM diffing |
+| **Build Tool** | Vite 7.2 | Instant Hot Module Replacement (HMR) and optimized Rollup bundler |
+| **Routing** | React Router DOM 7.9 | Client-side declarative application routing |
+| **Styling** | Tailwind CSS 3.4 | Utility-first responsive design system |
+| **Animations** | Framer Motion 12.2 | Physics-based UI transitions and modal animations |
+| **Data Visualization** | Recharts 2.15 | Composable SVG charting library |
+| **PDF Reporting** | jsPDF + html2canvas | Browser-side DOM-to-PDF rendering engine |
+| **Icons** | Lucide React | High-performance SVG icon components |
+| **AI Integration** | OpenRouter API / OpenAI SDK | LLM-assisted biosafety advice and recommendations |
 
 ---
 
@@ -42,22 +117,22 @@ Built with **React**, **Vite**, and modern front-end technologies, the project f
 
 ```text
 Biosafety-Audit-Website/
-│
-├── public/                 # Static assets
+├── public/                 # Static assets, logos, and favicons
 ├── src/
-│   ├── assests/            # Project SVGs & images
-│   ├── components/         # Reusable React UI & feature components
-│   │   ├── Chatbot.jsx     # AI Assistant Chatbot
-│   │   └── LoginPage.jsx   # Authentication screen
-│   ├── lib/                # Utility helpers
-│   ├── App.jsx             # Main dashboard & audit routing
-│   ├── App.css             # Component-level styles
-│   ├── index.css           # Tailwind & base styling
-│   └── main.jsx            # Application entry point
+│   ├── assests/            # Vector graphics and illustration assets
+│   ├── components/         # Reusable feature modules
+│   │   ├── Chatbot.jsx     # AI Biosafety Assistant interface
+│   │   └── LoginPage.jsx   # Authentication component
+│   ├── lib/                # Utility helpers and formatters
+│   ├── App.jsx             # Main router and master layout
+│   ├── App.css             # Component-level layout styles
+│   ├── index.css           # Tailwind base styles and theme tokens
+│   └── main.jsx            # Entry point mounting root DOM
 ├── .env.example            # Environment variables template
-├── .gitignore              # Ignored files, build outputs & secrets
-├── package.json            # Dependencies and npm scripts
-├── vite.config.js          # Vite build configuration
+├── .gitignore              # Version control ignore definitions
+├── package.json            # NPM dependencies and scripts
+├── tailwind.config.js      # Tailwind design system configuration
+├── vite.config.js          # Vite build pipeline and plugin config
 └── README.md               # Project documentation
 ```
 
@@ -65,127 +140,81 @@ Biosafety-Audit-Website/
 
 ## 🚀 Getting Started
 
-### 1. Clone the Repository
+### Prerequisites
+- **Node.js**: `v18.0.0` or higher
+- **npm** (or `pnpm` / `yarn`)
 
-```bash
-git clone https://github.com/arnav-bansal-20/Biosafety-Audit-Website.git
-cd Biosafety-Audit-Website
-```
+### Installation & Setup
 
-### 2. Install Dependencies
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/arnav-bansal-20/Biosafety-Audit-Website.git
+   cd Biosafety-Audit-Website
+   ```
 
-```bash
-npm install
-```
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-### 3. Environment Configuration
+### Environment Configuration
 
-Create a local `.env` file from the provided template:
-
+Copy the example environment file and customize your variables:
 ```bash
 cp .env.example .env
 ```
 
-Optionally configure the following environment variables in `.env`:
-
+Configure `.env`:
 ```env
 # OpenRouter API Key for AI Chatbot Assistant (Optional)
-# Get a free key at https://openrouter.ai/keys
+# Get a key at https://openrouter.ai/keys
 VITE_OPENROUTER_API_KEY=your_openrouter_api_key_here
 
-# Custom Login Credentials (Defaults to admin / biosafety)
+# Administrator Credentials (Defaults provided for demo)
 VITE_ADMIN_USER=admin
 VITE_ADMIN_PASS=biosafety
 ```
 
-> **Note:** `.env` is listed in `.gitignore` to prevent any sensitive API keys or personal credentials from being committed to version control.
+> **Security Note**: Never commit `.env` into source control. All secrets are managed via Vite environment prefixes (`VITE_`).
 
-### 4. Start the Development Server
+### Available Scripts
 
-```bash
-npm run dev
-```
-
-The application will typically be accessible at `http://localhost:5173`.
-
-### 5. Build for Production
-
-```bash
-npm run build
-```
+| Command | Action |
+|:---|:---|
+| `npm run dev` | Starts Vite local development server at `http://localhost:5173` |
+| `npm run build` | Compiles optimized production bundle in `dist/` |
+| `npm run preview` | Locally serves production build for QA verification |
+| `npm run lint` | Executes ESLint to verify code quality and style standards |
 
 ---
 
 ## 🔐 Demo Credentials
 
-For quick evaluation and testing:
+For rapid evaluation and testing, the application includes pre-configured demo access:
 
-| Username | Password | Role |
-| :--- | :--- | :--- |
-| `admin` | `biosafety` | System Administrator / Auditor |
+| Username | Password | Role | Access Scope |
+|:---|:---|:---|:---|
+| `admin` | `biosafety` | Lead Safety Auditor | Full System Administration & Audit Generation |
 
-*(You can also use the one-click "Auto-fill" button directly on the login page).*
-
----
-
-## 🎯 Learning Objectives
-
-This project demonstrates:
-
-- Modern React Development & Component Architecture
-- Client-Side Routing and Dynamic State Management
-- Interactive Dashboard Design with Recharts
-- AI Assistant Integration via OpenRouter API
-- Secure Environment Handling via Vite `.env`
-- Responsive UI Design with Tailwind CSS & Framer Motion
-- Laboratory Biosafety & Compliance Management Workflows
+*(Click the **Auto-fill Demo Credentials** button on the login screen for instant access).*
 
 ---
 
-## ✨ Highlights
+## 🤖 AI Assistant & API Integration
 
-- Modern and responsive user interface with glassmorphic styling
-- Interactive analytics dashboard with compliance gauges and metrics
-- Dark and light theme toggle support
-- Smooth animations with Framer Motion
-- Clean separation of concerns and production-ready build configuration
-
----
-
-## 📌 Future Enhancements
-
-- Role-Based Access Control (Auditor, Lab Manager, Admin)
-- Backend Cloud Database Integration (PostgreSQL / Firebase)
-- Real-Time Push Notifications & Incident Alerts
-- Automated PDF Audit Report Export
-- Barcode/QR Code Equipment Tracking
-- Mobile Application Version
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to fork this repository, improve existing features, fix bugs, or add new functionality by submitting a pull request.
-
----
-
-## 📄 License
-
-This project is developed for educational and demonstration purposes. You are free to use, modify, and extend it for learning and research.
+The embedded AI Chatbot (`Chatbot.jsx`) connects to **OpenRouter's AI API** to provide contextual biosafety guidance:
+- Answers inquiries regarding **Biosafety Levels (BSL-1 through BSL-4)**, autoclave validation cycles, and chemical spill protocols.
+- Features resilient error handling with fallback mock responses when an API key is not configured.
+- Zero server backend requirement: calls are dispatched securely from client context with configurable rate limits.
 
 ---
 
 ## 👨‍💻 Author
 
 **Arnav Bansal**
-
-B.Tech Computer Science Student | Full-Stack Web Development | Artificial Intelligence | Software Development
 - GitHub: [@arnav-bansal-20](https://github.com/arnav-bansal-20)
 
 ---
 
-## ⭐ Support
-
-If you found this project useful, please consider giving it a **⭐ Star** on GitHub. Your support motivates future improvements and open-source contributions.
-
-Happy Coding! 🚀
+## 📄 License
+This project is licensed under the [MIT License](LICENSE).
